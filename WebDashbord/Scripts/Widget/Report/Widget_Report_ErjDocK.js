@@ -38,7 +38,7 @@
 
         var divGrid = $('<div>');
         //var table = $('<table class="' + o.rprtId + '_Table table table-hover">');
-       // divGrid.append(table);
+        // divGrid.append(table);
 
         o.objGrid = divGrid;
 
@@ -83,7 +83,7 @@
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
                 viewDataLowTemplate: [
-                    '<div class="card" style="margin: 5px 5px; background-color: rgb(255, 255, 255);background-color:white">'+
+                    '<div class="card" style="margin: 5px 5px; background-color: rgb(255, 255, 255);background-color:white">' +
                     '    <div class="card-body">' +
                     '        <div class="card-title">' +
                     '            <h5 style="padding-left:15px"><span data-name="CustName">{0}</span><span data-name="CustCode" style="padding-right: 5px;">({1})</span></h5>' +
@@ -99,7 +99,7 @@
                     '        <p><span>نام خدمات :</span> <span data-name="KhdtName">{6}</span></p>' +
                     //'        <a class="btn btn-primary pull-left">نمایش</a>' +
                     '    </div>' +
-                    '</div>' 
+                    '</div>'
                 ],
 
                 ActionHeadClick: function (e, records) {
@@ -120,6 +120,19 @@
         CreateObjectPrint(obj);
         CreateObjectSetting(obj);
         if (o.getAutoData) obj._GetData();
+
+        var _divErjDocH = $('<div class="K_DivModalErjDocH">');
+        _divErjDocH.ErjDocH(
+            {
+                caption: "پرونده",
+                baseValue: o.baseValue,
+                data: o.data,
+                sanadVariable: [],
+                Select: function (e, record) {
+                },
+            }
+        );
+        obj.element.append(_divErjDocH);
     },
 
     _CreateControl: function () {
@@ -220,7 +233,7 @@
                 type: type_String,
                 caption: "جستجو برای",
             },
-          
+
         }
         return object;
     },
@@ -270,8 +283,8 @@
             CustCode: data.erjCust.value,
             KhdtCode: data.khdt.value,
             SrchSt: data.srchSt.value,
-            Status:data.status.value,
-            SerialNumber:0, 
+            Status: data.status.value,
+            SerialNumber: 0,
         };
 
         var uri = server + '/api/Web_Data/ErjDocK/' + o.baseValue.ace + '/' + o.baseValue.sal + '/' + o.baseValue.group;
@@ -287,7 +300,7 @@
     _GetDataStatus: function (e) {
         var obj = this;
         var o = obj.options;
-       
+
         var uri = server + '/api/Web_Data/ErjStatus/' + o.baseValue.ace + '/' + o.baseValue.sal + '/' + o.baseValue.group;
         ajaxFunction(uri, 'GET', null, false).done(function (response) {
             o.dataStatus = [{ key: '', value: 'همه موارد' }];
@@ -297,7 +310,17 @@
         });
     },
 
-
+    _ShowErjDocH: function (obj) {
+        var o = obj.options;
+        if (o.data.length > 0) {
+            var objErjDocH = $(obj.bindings[0]).find('.K_DivModalErjDocH');
+            objErjDocH.ErjDocK("option", "data", o.data);
+            objErjDocH.ErjDocK("ShowModalPrint");
+        }
+        else {
+            return showNotification('اطلاعاتی برای چاپ وجود ندارد. ابتدا گزارش گیری کنید', 0);
+        }
+    },
 
     Refresh: function () {
         var obj = this;

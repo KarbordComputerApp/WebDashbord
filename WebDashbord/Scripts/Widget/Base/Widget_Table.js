@@ -741,7 +741,6 @@
         var o = obj.options;
 
         //modal
-        var body = $('main');
         var _modal = $('<div class="modal fade K_Modal' + f_Columns + '" tabindex="-1" aria-hidden="true" style="' + (o.showInBoxControl ? 'position: absolute;' : '') + '">');
         var dialog = $('<div class="modal-dialog" style="max-width: fit-content;"></div>');
         _modal.append(dialog);

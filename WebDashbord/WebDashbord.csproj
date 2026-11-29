@@ -907,6 +907,7 @@
     <Content Include="Scripts\Widget\Report\Widget_TChk.js" />
     <Content Include="Scripts\Widget\Report\Widget_Report_Dftr.js" />
     <Content Include="Scripts\Widget\Report\Widget_Report_TrzAcc.js" />
+    <Content Include="Scripts\Widget\Sanad\Widget_ErjDocH.js" />
     <Content Include="Scripts\Widget\Widget_Dashbord.js" />
     <Content Include="Content\loading1.png" />
     <Content Include="Content\new\css\all-themes.css" />

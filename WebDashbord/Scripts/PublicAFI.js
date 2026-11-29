@@ -16,10 +16,9 @@ localStorage.removeItem("Karbord_PublicData");
 localStorage.removeItem("Karbord_DashbordData");
 */
 
-var apiAccount = 'http://127.0.0.1:902/api/';   //test
-//var apiAccount = 'http://192.168.0.106:902/api/';   //local 106
+var apiAccount = 'https://apilogin.karbord.local/api/';   //test
 //var apiAccount = 'http://128.65.188.74:802/api/';   //public
-//var apiAccount = 'http://185.208.174.64:902/api/';  // interanet
+//var apiAccount = 'https://apilogin.karbordcomputerapp.ir/api/';  // interanet
 
 
 
@@ -29,10 +28,10 @@ var tiketUrl = 'http://localhost:51091/';
 
 var urlPage_Login = localStorage.getItem("urlLogin");
 var urlPage_Dashbord = localStorage.getItem("urlDashbord");
-var urlPage_Index = localStorage.getItem("urlIndex")
-var urlPage_Setting = localStorage.getItem("urlSetting")
-var urlPage_Erja = localStorage.getItem("urlErja")
-
+var urlPage_Index = localStorage.getItem("urlIndex");
+var urlPage_Setting = localStorage.getItem("urlSetting");
+var urlPage_Erja = localStorage.getItem("urlErja");
+    
 var hrefPage = "/";
 var hrefWindows = window.location.href.split('/');
 if (hrefWindows[3] != "") {

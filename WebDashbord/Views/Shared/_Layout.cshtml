@@ -5,6 +5,17 @@
     <meta http-equiv="PRAGMA" content="NO-CACHE">
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title id="titlePage">@ViewBag.Title</title>
+    <script>
+        if (window.location.protocol === "http:" &&
+            window.location.hostname === "dashboard.karbordcomputerapp.ir") {
+            window.location.replace(
+                "https://dashboard.karbordcomputerapp.ir" +
+                window.location.pathname +
+                window.location.search +
+                window.location.hash
+            );
+        }
+    </script>
     <link rel="icon" href="~/Content/new/img/loading.png" type="image/x-icon" />
 
     <link href="~/Content/new/css/bootstrap-icons.css" rel="stylesheet" />
