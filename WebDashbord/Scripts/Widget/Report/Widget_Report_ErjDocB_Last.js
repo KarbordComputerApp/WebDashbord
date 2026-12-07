@@ -84,7 +84,9 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
-                viewDataLowTemplate: [
+                viewDataLowTemplate: null,
+                headFieldLowTemplate: ['CustName','CustCode'],
+                /*viewDataLowTemplate: [
                     '<div class="card" style="margin: 5px 5px; background-color: rgb(255, 255, 255);background-color:white">' +
                     '    <div class="card-body">' +
                     '        <div class="card-title">' +
@@ -103,7 +105,7 @@
                    // '        <a class="btn btn-primary pull-left">نمایش</a>' +
                     '    </div>' +
                     '</div>'
-                ],
+                ],*/
 
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;

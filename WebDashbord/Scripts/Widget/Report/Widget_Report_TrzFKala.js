@@ -87,11 +87,14 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
+                viewDataLowTemplate: null,
+                headFieldLowTemplate: ['KalaName', 'KalaCode'],
+                /*
                 viewDataLowTemplate: [
                     '<td style="width:0px"><h5 data-name="KalaCode">{0}</h5></td>',
                     '<td style="padding: 10px;" ><h5 data-name="KalaName" style="word-break: break-word;white-space: normal;">{0}</h5></td>',
                     '<td style="width:0px"><h5 data-name="FinalPrice" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;">{0}</h5></td>',
-                ],
+                ],*/
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;
                     var items = records.data;

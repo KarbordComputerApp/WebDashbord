@@ -430,18 +430,6 @@
             var _tr = $('<tr style="' + color + '">');
 
             if (temp == null) {
-                /*
-                    '<div class="boxgridmobile">' +
-                    '    <div class="form-inline">' +
-                    '        <h6 data-name="AccName" style="padding-left: 5px;">{0}</h6>' +
-                    '       (<h6 data-name="AccCode">{1}</h6>)' +
-                    '    </div>' +
-                    '   <div class="detailbody"></div >' +
-                    '   <p data-name="Bede" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;" ><span>مانده : <span>{2}</p>' +
-                    '   <p data-name="Best" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;" >{2}</p>' +
-                    '   <p data-name="MonTotal" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;" >{2}</p>' +
-                    '</div>'
-*/
                 var headField = o.headFieldLowTemplate;
                 var boxGrid = $('<div class="boxgridmobile">');
                 var divRowHead = $('<div class="form-inline">');
@@ -451,39 +439,92 @@
                     if (_col.length > 0) {
                         _col[0].head = true;
                     }
-                     if (visible) {
+                    if (visible) {
                         var valueData = list[i][headField[j]];
                         var h6 = null;
                         if (j == 0) {
-                            h6 = $('<h6 data-name="' + headField[j] + '" style="padding-left: 5px;">' + valueData+'</h6>');
+                            h6 = $('<h6 data-name="' + headField[j] + '" style="padding-left: 5px;">' + valueData + '</h6>');
                             divRowHead.append(h6);
                         }
                         else if (j == 1) {
-                            h6 = $('<span>(</span><h6 data-name="' + headField[j] + '">' + valueData +'</h6><span>)</span>');
+                            h6 = $('<span>(</span><h6 data-name="' + headField[j] + '">' + valueData + '</h6><span>)</span>');
                         }
                         divRowHead.append(h6);
                     }
                 }
-
                 boxGrid.append(divRowHead);
-
                 divRowHead = $('<div class="form-inline">');
 
                 for (var j = 0; j < _columns.length; j++) {
                     if (_columns[j].head != true) {
                         var value = list[i][_columns[j].Code];
                         var valueShow = _columns[j].Type == type_Currency ? NumberToNumberString(parseFloat(value.toFixed(o.deghat))) : _columns[j].Type == type_Boolean ? '' : value;
-                        var p = $('<p data-name="' + _columns[j].Code + '" data-type="' + _type + '" style="direction: ltr;text-align:end;padding-left: 8px;" ><span>' + _columns[j].Name + ' : </span><span>' + valueShow+'<span></p>');
-                        divRowHead.append(p);
+                        if (valueShow != '') {
+                            //var p = $('<p data-name="' + _columns[j].Code + '" style = "padding-left: 8px;">' +
+                            var p = $('<p style = "padding-left: 8px;">' +
+                                '<span>' + _columns[j].Name + ' : </span>' +
+
+                                '<span style="' + (_columns[j].Type == type_Currency ? 'direction: ltr;display:inline-block;' : '') +
+                                                  (value < 0 ? ' color: red; ' : '') +
+                                            '"' +
+                                'data-name="' + _columns[j].Code + '">' + valueShow + '</span>' +
+                                '</p> ');
+                            divRowHead.append(p);
+                        }
                         boxGrid.append(divRowHead);
                     }
-                   // var value = list[i][_columns[j].Code];
-                    //var valueShow = _columns[j].Type == type_Currency ? NumberToNumberString(parseFloat(value.toFixed(o.deghat))) : _columns[j].Type == type_Boolean ? '' : value;
-                   // var divRowHead = $('<div class="detailbody">');
-                    //var divRowHead = $('<p data-name="Bede" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;" ><span>مانده : <span>{2}</p>');
-                   // _tr.append(boxGrid);
+
                 }
                 _tr.append(boxGrid);
+
+
+                // action
+                var action = o.action;
+                if (action.length > 0) {
+                    var keyValue = list[i][o.keyField];
+                    var mobile = $('<div class="mobile-dropdown dropdown">');
+                    var mobileDropDown = $('<a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">');
+                    var mobileDropDownIcon = $('<i class="bi bi-three-dots-vertical" style="font-size: 14px;"></i>');
+
+                    mobileDropDown.append(mobileDropDownIcon);
+                    mobile.append(mobileDropDown);
+
+                    if (keyValue != "") {
+                        if (o.actionDropdown == true) {
+                            var _ul = $('<ul class="dropdown-menu">');
+                            for (var k = 0; k < action.length; k++) {
+                                visible = action[k].visible == null ? true : action[k].visible;
+                                if (visible != true) {
+                                    if (visible.act == '==') {
+                                        visible = list[i][visible.key] == visible.value;
+                                    }
+                                    else
+                                        visible == false;
+                                }
+                                if (visible == true) {
+                                    var _li = $('<li>');
+                                    var _a = $('<a action-name="' + action[k].code + '" title="' + action[k].name + '" style="font-size: 11px;text-align: right;">');
+                                    var _img = $('<img src="' + action[k].icon + '"width="18" height="18" style="margin-left:10px">');
+                                    var _span = $('<span>' + action[k].name + '</span>');
+                                    _a.append(_img);
+                                    _a.append(_span);
+                                    _li.append(_a);
+                                    _ul.append(_li);
+                                }
+                            }
+                            mobile.append(_ul);
+                        }
+                        else {
+                            /*for (var k = 0; k < action.length; k++) {
+                                var _a = $('<a action-name="' + action[k].code + '" title="' + action[k].name + '">');
+                                var _img = $('<img src="' + action[k].icon + '" width="16" height="16" style="margin-left:10px">');
+                                _a.append(_img);
+                                _td.append(_a);
+                            }*/
+                        }
+                        boxGrid.append(mobile);
+                    }
+                }
 
             } else {
                 for (var j = 0; j < temp.length; j++) {
@@ -520,81 +561,18 @@
                 o.allData.find(c => c[code] == value).selected = selected;
             });
 
-
             var objects = $(temp).find("[data-name]");
-
-            // var td = '<td style="width:0px"><center><img src="' + GetIconBank(data[i].Bank) + '" width="35" /><p style="color: darkgray;">' + data[i].Shobe + '</p></center>';
-            // var td[1] = $('<td><div><h5 style="padding-right:5px">' + data[i].TrafName + '</h5><h5 style="padding-right:5px;padding-top: 10px;">چک : ' + data[i].CheckNo + '</h5></div></td>')
-            // var td[2] = $('<td style="width:0px"><h5 style="text-align:center">' + NumberToNumberString(data[i].Value) + '</h5><div class="DashbordDateChek">' + data[i].CheckDate + '</div></td>')
-
-
-            // bands
-
-            /*
-            
-             <tr>
-                <td style="width:0px"><img src="/Content/img/profile.png" width="35"></td>
-                <td data-name="AccCode"></td>
-                <td data-name="AccName" style="width:0px"></td>
-            </tr>
-            
-            <tr style="">
-                <td data-name="AccCode" data-value="110" class="" style="">110</td>
-                <td data-name="AccName" data-value="موجودی نقدی و بانک" class="ellipsis" style="">موجودی نقدی و بانک</td>
-            </tr>
-            
-            
-            <tr>
-                <td style="width:0px">
-                    <center>
-                        <img src="/Content/img/bank/saderat.png" width="35">
-                        <p style="color: darkgray;"></p>
-                    </center>
-                </td>
-                <td>
-                    <div>
-                        <h5 style="padding-right:5px">مالیات و عوارض بر ارزش افزوده فروش </h5>
-                        <h5 style="padding-right:5px;padding-top: 10px;">چک : 181199</h5>
-                    </div>
-                </td>
-                <td style="width:0px">
-                    <h5 style="text-align:center">1,428,000,000</h5>
-                    <div class="DashbordDateChek">1404/07/22</div>
-                </td>
-            </tr>
-            
-                    for (var i = 0; i < data.length; i++) {
-                        var tr = $('<tr>');
-                        var tdIcon = $('<td style="width:0px"><center><img src="' + GetIconBank(data[i].Bank) + '" width="35" /><p style="color: darkgray;">' + data[i].Shobe + '</p></center>')
-                        var tdTrafName = $('<td><div><h5 style="padding-right:5px">' + data[i].TrafName + '</h5><h5 style="padding-right:5px;padding-top: 10px;">چک : ' + data[i].CheckNo + '</h5></div></td>')
-                        var tdValue = $('<td style="width:0px"><h5 style="text-align:center">' + NumberToNumberString(data[i].Value) + '</h5><div class="DashbordDateChek">' + data[i].CheckDate + '</div></td>')
-                        tr.append(tdIcon);
-                        tr.append(tdTrafName);
-                        tr.append(tdValue);
-                        tbody.append(tr);
-                    }
-            
-            */
-
-            /*    var _td = $('<td data-name="' + _columns[j].Code + '"' +
-                    'data-value="' + value + '"' +
-                    'class="' + (_columns[j].Type == type_Farsi ? 'ellipsis' : _columns[j].Type == type_Boolean ? 'center' : '') + '"' +
-                    'style="' +
-                    (_columns[j].Type == type_Currency ? 'direction: ltr; ' : '') +
-                    (value < 0 ? ' color: red; ' : '')
-                    + '"' +
-                    '>' + valueShow + '</td>');
-                _tr.append(_td);*/
-
-
-
-            // action
             body.append(_tr);
         }
 
         var tr = table.find('tbody tr');
         tr.click(function (e) {
             obj._SelectRow(this);
+        });
+
+        var actionBtn = table.find('tbody tr .dropdown-menu li a');
+        actionBtn.click(function (e) {
+            obj._ActionClick(this);
         });
     },
 
@@ -789,10 +767,10 @@
 
 
         //body
-        var _body = $('<div class="modal-body" style="min-height: 350px;overflow:auto;">');
+        var _body = $('<div class="modal-body" style="height: 300px;overflow:auto;">');
 
         var columns = o.columns.filter(c => c.Name != '');
-        var _divRow = $('<div class = "columnslist">');
+        var _divRow = $('<div class="columnslist">');
         var divRow = obj._CreateListFilter(columns, _divRow);
         _body.append(divRow);
         //end body
@@ -882,9 +860,9 @@
         var o = obj.options;
 
         //getRprtAllCols(o.baseValue.ace, o.baseValue.group, o.baseValue.sal, "");
-        var columns = getRprtCols(o.baseValue.group, o.baseValue.sal, o.id, "");
+        o.columns = getRprtCols(o.baseValue.group, o.baseValue.sal, o.id, "");
         var _divRow = this.element.find('.columnslist');
-        obj._CreateListFilter(columns, _divRow);
+        obj._CreateListFilter(o.columns, _divRow);
 
         // var modal = $(obj.bindings[0]).find('.K_Modal' + f_Columns);
         // var input = modal.find('[mode="' + td_Mode + '"]');
@@ -908,12 +886,14 @@
         var o = obj.options;
         var modal = $(obj.bindings[0]).find('.K_Modal' + f_Columns);
         var input = modal.find('[mode="' + td_Mode + '"]');
+
+        var inputSearch = modal.find('[name="جستجو"]');
+        inputSearch.val('');
+        var columns = o.columns.filter(c => c.Name != '');
+        var _divRow = this.element.find('.columnslist');
+        obj._CreateListFilter(columns, _divRow);
+
         var list = [];
-        /*var rprtCols = JSON.parse(localStorage.getItem('RprtCols'));
-        var rprtCol = rprtCols.filter(s => s.RprtId == o.id && s.UserCode == userName);
-        if (rprtCol.length == 0) {
-            rprtCol = rprtCols.filter(s => s.RprtId == o.id && s.UserCode == "*Default*");
-        }*/
         for (i = 0; i < input.length; i++) {
             var visible = 0;
             var code = $(input[i]).attr("data-name");
@@ -1187,7 +1167,13 @@
     _ActionClick: function (e) {
         obj = this;
         var o = obj.options;
+
+        //if (o.viewData == _viewDataFull) {
+        //     td = $(e).closest('tr').find("[data-name=" + o.keyField + "]");
+        //}
+        //else {
         var td = $(e).closest('tr').find("[data-name=" + o.keyField + "]");
+        //}
         var rowData = '';
         if (td.length > 0) {
             keyValue = $(td[0]).text();

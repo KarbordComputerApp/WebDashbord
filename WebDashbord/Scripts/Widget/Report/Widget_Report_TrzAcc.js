@@ -121,7 +121,7 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
-                viewDataLowTemplate: dataLowTemplate,
+                viewDataLowTemplate: null,
                 headFieldLowTemplate: ['AccName', 'AccCode'],
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;

@@ -85,7 +85,7 @@
                 pageCount: 0,
                 pageSize: 10,
                 keyField: 'AccCode',
-                isTableFix: true,
+                isTableFix: false,
                 keyRow: null,
                 radif: true,
                 sumFields: ['Bede', 'Best', 'MonBede', 'MonBest', 'MonTotal'],
@@ -98,8 +98,8 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
-                viewDataLowTemplate: dataLowTemplate,
-
+                viewDataLowTemplate: null,
+                headFieldLowTemplate: ['AccName', 'AccCode'],
 
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;

@@ -35,9 +35,7 @@ mode_TrzFKala_S = mode_TrzFKala_S == null ? 0 : mode_TrzFKala_S;
 
 
 
-$(window).resize(function () {
-    ChangeMobile();
-});
+
 
 
 
@@ -54,30 +52,9 @@ function CreateLiNavbar(id_Li, id_a, title ,img  ) {
     return $(li);
 }*/
 
-var navbar_Menu = $("#navbar_Menu");
+
 //$("#navbar_Menu").remove();
 
-function ChangeMobile() {
-    if (isMobile) {
-        $(".theme-red .navbar .topobject").css("color", "white");
-        $("#btn_profile").css("margin-top", "-4px");
-        $("#navbar_Menu").css("height", "55px");
-        $(".navbar > .container .navbar-brand, .navbar > .container-fluid .navbar-brand").css("width", "auto");
-        $(".navbar-header").css("width", "stretch");
-        $(".navbar-header").css("border-top-left-radius", "0px");
-        $(".navbar-header").append(navbar_Menu);
-        positionGrid_Defult = { x: 0, y: 0, w: 1, h: 1 };
-    }
-    else {
-        $("#btn_profile").css("margin-top", "0px");
-        $(".theme-red .navbar .topobject").css("color", "#3f4853");
-        $(".navbar-header").css("width", "60px");
-        $(".navbar-header").css("border-top-left-radius", "50px");
-        $(".navbar-collapse").append(navbar_Menu);
-        positionGrid_Defult = { x: 0, y: 0, w: 4, h: 5 };
-    }
-}
-ChangeMobile();
 
 
 // TestUser();
@@ -89,12 +66,15 @@ var dashbordData_Save = localStorage.getItem("Karbord_DashbordData");
 
 
 grid = GridStack.init({
-    cellHeight: 'initial', // start square but will set to % of window width later
-    cellHeight: 'initial', // start square but will set to % of window width later
+    cellHeight: 10,// 'initial', // start square but will set to % of window width later
     animate: true, // show immediate (animate: true is nice for user dragging though)
-    disableOneColumnMode: !isMobile, // will manually do 1 column
+    disableOneColumnMode: true, // will manually do 1 column
     lazyLoad: true,
+    handle: '.modal-header'
 });
+
+
+
 
 function unique(arr, key) {
     var u = {}, a = [];
@@ -258,15 +238,18 @@ async function LoadDashbordData() {
         //AddIteminGrid(dashbordData[i]);
     }
 
-
+    SetStyle();
     settingObject.Setting(
         {
             id: null,
             caption: "تنظیمات",
-            dataSetting: dataSettingDefult["all"],
+            dataSetting: loginData.allSetting == null ? dataSettingDefult["all"] : loginData.allSetting ,
             externalModal: true,
             baseValue: {
                 ace: ace
+            },
+            Save: function (e, record) {
+                loginData.allSetting = record.data; 
             },
         },
     );
@@ -514,13 +497,13 @@ function CreateListModeDesktop(group) {
     var listModeDesktop = dataGroup[group]["ListMode"];
     for (var i = 0; i < listModeDesktop.length; i++) {
         var color = "white";
-        if (listModeDesktop[i].prog == prog_Acc) {
+        if (listModeDesktop[i].progView == prog_Acc) {
             color = "aliceblue";
-        } else if (listModeDesktop[i].prog == prog_Fct) {
+        } else if (listModeDesktop[i].progView == prog_Fct) {
             color = "antiquewhite";
-        } else if (listModeDesktop[i].prog == prog_Inv) {
+        } else if (listModeDesktop[i].progView == prog_Inv) {
             color = "aquamarine";
-        } else if (listModeDesktop[i].prog == prog_Erj) {
+        } else if (listModeDesktop[i].progView == prog_Erj) {
             color = "white";
         }
         var option = $('<option>', { value: listModeDesktop[i].code, text: listModeDesktop[i].caption });

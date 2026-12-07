@@ -22229,5 +22229,43 @@ html.ie11 .bs-searchbox .form-control {
     border: 1px solid #f0f0f0;
     margin: 5px;
     border-radius: 10px;
-   /* box-shadow: 1px 1px 2px 1.5px #4048524f;*/
+    position: relative;
+    /* box-shadow: 1px 1px 2px 1.5px #4048524f;*/
 }
+
+
+
+.mobile-dropdown {
+    position: absolute;
+    left: 5px;
+    right: auto;
+    top: 5px;
+    z-index: 9999;
+}
+
+    .mobile-dropdown .dropdown-menu {
+        min-width: 150px !important;
+        width: max-content !important;
+        right: auto !important;
+        left: 20px !important;
+        white-space: nowrap !important;
+        text-align: right;
+        top: 15px !important;
+    }
+
+        .mobile-dropdown .dropdown-menu > li > a {
+            display: flex;
+            align-items: center;
+            white-space: nowrap !important;
+            padding: 5px;
+        }
+
+        .mobile-dropdown .dropdown-menu img {
+            flex-shrink: 0;
+            margin-left: 5px;
+        }
+        .mobile-dropdown .dropdown-menu span {
+            font-size:11px;
+        }
+
+

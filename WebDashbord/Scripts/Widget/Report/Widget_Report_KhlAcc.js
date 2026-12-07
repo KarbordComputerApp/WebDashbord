@@ -77,11 +77,8 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
-                viewDataLowTemplate: [
-                    '<td style="width:0px"><h5 data-name="AccCode">{0}</h5></td>',
-                    '<td style="padding: 10px;" ><h5 data-name="AccName" style="word-break: break-word;white-space: normal;">{0}</h5></td>',
-                    '<td style="width:0px"><h5 data-name="MonTotal" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;">{0}</h5></td>',
-                ],
+                viewDataLowTemplate: null,
+                headFieldLowTemplate: ['AccName', 'AccCode'],
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;
                     var items = records.data;

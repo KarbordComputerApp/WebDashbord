@@ -50,7 +50,7 @@ $.widget("ui.Setting", {
 
         //body
         var _body = $('<div class="modal-body">');
-        var _divContent = $('<div style="height:400px;overflow:auto;border: 1px #ddd solid;">');
+        var _divContent = $('<div style="height:300px;overflow:auto;border: 1px #ddd solid;">');
         var _table = $('<table class="table">');
         var _tHead = $('<thead style="cursor: pointer;">');
         var _tbody = $('<tbody style="cursor: default;">');
@@ -65,6 +65,7 @@ $.widget("ui.Setting", {
                 _tdValue.ComboBox(
                     {
                         caption: "",
+                        name: o.dataSetting[i].code,
                         items: o.dataSetting[i].items,
                         value: o.dataSetting[i].value,
                         margin: "0px",
@@ -73,6 +74,14 @@ $.widget("ui.Setting", {
                         },
                         Change: function (e, record) {
                             var a = $(this).closest('tr').attr("data-value", record.value);
+                            var name = $(this).find('select').attr("name");
+                            if (name == "FontFamily") {
+                                SetStyle(record.value)
+                            }
+                            //else if (name == "FontSize") {
+                            //    SetStyle(null,record.value)
+                           // }
+
                         },
                     },
                 );

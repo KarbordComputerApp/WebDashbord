@@ -19,7 +19,7 @@ localStorage.removeItem("Karbord_DashbordData");
 var apiAccount = 'https://apilogin.karbord.local/api/';   //test
 //var apiAccount = 'http://128.65.188.74:802/api/';   //public
 //var apiAccount = 'https://apilogin.karbordcomputerapp.ir/api/';  // interanet
-
+//var apiAccount = 'https://apilogin_testapp.karbordcomputerapp.ir/api/';   //app test
 
 
 var tiketUrl = 'http://localhost:51091/';
@@ -31,14 +31,19 @@ var urlPage_Dashbord = localStorage.getItem("urlDashbord");
 var urlPage_Index = localStorage.getItem("urlIndex");
 var urlPage_Setting = localStorage.getItem("urlSetting");
 var urlPage_Erja = localStorage.getItem("urlErja");
-    
+
 var hrefPage = "/";
 var hrefWindows = window.location.href.split('/');
 if (hrefWindows[3] != "") {
     var hrefPage = '/' + hrefWindows[3] + '/' + hrefWindows[4];
 }
 
-var isMobile = window.innerWidth <= 768;
+
+
+
+
+
+/*var isMobile = window.innerWidth <= 768;
 if (grid != null) grid.opts.disableOneColumnMode = isMobile;
 
 window.onresize = () => {
@@ -49,7 +54,7 @@ window.onresize = () => {
     if (grid != null) {
         grid.opts.disableOneColumnMode = isMobile;
     }
-}
+}*/
 
 var loginDataDefult =
 {
@@ -76,7 +81,7 @@ var loginDataDefult =
     version: sessionStorage.ver,
 };
 //localStorage.removeItem("Karbord_LoginData");
-
+$("#dateTimeHome").text("");
 var loginData_Save = localStorage.getItem("Karbord_LoginData");
 if (loginData_Save != null && loginData_Save != "[{}]" && loginData_Save.toString() != "null" && loginData_Save.toString() != "") {
     loginData = JSON.parse(loginData_Save);
@@ -100,6 +105,10 @@ if (loginData_Save != null && loginData_Save != "[{}]" && loginData_Save.toStrin
             $('#userNameFa').text(userNameFa);
             $('#coName_TitleMenu').val(companyName);
             $('#ace_TitleMenu').val('نرم افزار ' + loginData.progCaption);
+            if (loginData.srvDate != null) {
+                $("#dateTimeHome").text("تاریخ سرور " + loginData.srvDate);
+            }
+
         }
     }
     else {
@@ -118,6 +127,26 @@ else {
     // window.location.href = urlPage_Login;
 }
 
+
+function SetStyle(fontFamily, fontSize) {
+    var allSetting = loginData.allSetting;
+    if (fontFamily == null) {
+        if (allSetting != null) {
+            fontFamily = allSetting.find(c => c.code == "FontFamily").value;
+            fontSize = allSetting.find(c => c.code == "FontSize").value;
+        }
+        else {
+            fontFamily = dataSettingDefult["all"].find(c => c.code == "FontFamily").value;
+            fontSize = dataSettingDefult["all"].find(c => c.code == "FontSize").value;
+        }
+    }
+    $('body').css("font-family", fontFamily);
+    $('body').css("font-size", fontSize + "px");
+}
+
+
+
+
 //localStorage.removeItem("Karbord_PublicData");
 var publicData_Save = localStorage.getItem("Karbord_PublicData");
 if (publicData_Save != null && publicData_Save != "[{}]" && publicData_Save.toString() != "null" && publicData_Save.toString() != "") {
@@ -130,13 +159,6 @@ if (publicData_Save != null && publicData_Save != "[{}]" && publicData_Save.toSt
 }
 
 
-$("#fs").change(function () {
-    $('body').css("font-family", $(this).val());
-});
-
-$("#size").change(function () {
-    $('body').css("font-size", $(this).val() + "px");
-});
 
 window.onbeforeunload = function () {
     SaveVariant();
@@ -205,6 +227,46 @@ function SetUrl(server) {
 if (loginData.apiAddress != null) {
     SetUrl(loginData.apiAddress);
 }
+
+
+var positionGrid_Defult;
+var navbar_Menu = $("#navbar_Menu");
+function ChangeMobile() {
+    if (isMobile) {
+        $("#dateTimeHome").hide();
+        $(".theme-red .navbar .topobject").css("color", "white");
+        $("#btn_profile").css("margin-top", "-4px");
+        $("#navbar_Menu").css("height", "55px");
+        $(".navbar > .container .navbar-brand, .navbar > .container-fluid .navbar-brand").css("width", "auto");
+        $(".navbar-header").css("width", "stretch");
+        $(".navbar-header").css("border-top-left-radius", "0px");
+        $(".navbar-header").append(navbar_Menu);
+        positionGrid_Defult = { x: 0, y: 0, w: 1, h: 45 };
+    }
+    else {
+        $("#dateTimeHome").show();
+        $("#btn_profile").css("margin-top", "0px");
+        $(".theme-red .navbar .topobject").css("color", "#3f4853");
+        $(".navbar-header").css("width", "");
+        $(".navbar-header").css("border-top-left-radius", "50px");
+        $(".navbar-collapse").append(navbar_Menu);
+        positionGrid_Defult = { x: 0, y: 0, w: 4, h: 51 };
+    }
+}
+
+function UpdateGridMode() {
+    isMobile = mediaQuery.matches;
+    ChangeMobile();
+    if (grid != null) {
+        grid.column(isMobile ? 1 : 12);
+        //grid.cellHeight(isMobile ? 160 : 80);
+    }
+}
+
+const mediaQuery = window.matchMedia('(max-width: 1199px)');
+UpdateGridMode();
+mediaQuery.addEventListener('change', UpdateGridMode);
+
 
 function ChangeDatabaseConfig(lockNumber) {
     ajaxFunction(changeDatabaseConfigUri + '/' + lockNumber + '/true', 'GET', null, true).done(function (data) {
@@ -528,7 +590,7 @@ function ActiveSignalR(userName, pass, machineId) {
 function SignalMessage(message) {
     if (message.MachineId != loginData.machineId) {
         if (message.ModeNoti == "LoginUser") {
-           
+
         }
         if (message.ModeNoti == "LogOutUser") {
             if (loginData.userName == message.UserName && hrefPage != urlPage_Login) {
@@ -935,40 +997,40 @@ var accessMode_Public = [
 ];*/
 
 var accessMode_Public = [
-    { code: access_DOC, caption: "ثبت اسناد", prog: loginData.progAccess, parent: "" },
-    { code: access_ADOC, caption: "اسناد حسابداری", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: "" },
-    { code: access_FSDOC, caption: "اسناد فروش", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: "" },
-    { code: access_FPDOC, caption: "اسناد خرید", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: "" },
-    { code: access_RPRT, caption: "گزارشات", prog: loginData.progAccess, parent: "" },
-    { code: "TChk_Sum", caption: "چک‌ها پرداختنی به تفکیک بانک", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "TChk", caption: "صورت خلاصه چک ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "TrzAcc", caption: "تراز حساب", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "Dftr", caption: "دفتر حساب", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "ADocR", caption: "دفتر روزنامه", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "AGMkz", caption: "گردش مراکز هزینه", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "AGOpr", caption: "گردش پروژه ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "GrdZAcc", caption: "گردش زیر حساب ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "KhlAcc", caption: "صورت خلاصه حساب ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "KhlZAcc", caption: "صورت خلاصه زیر حساب ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT },
-    { code: "TarazFasli_Chart", caption: "نمودار فروش", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "TrzFKala_Chart", caption: "بیشترین فروش کالا", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "TrzFCust_S", caption: "تراز فروش به خریداران", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "TrzFCust_P", caption: "تراز خرید از فروشندگان", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    //{ code: "TrzFCust_S", caption: "مانده حساب خریداران", prog:  ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    // { code: "TrzFCust_P", caption: "مانده حساب فروشندگان", prog:  ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    //{ code: "TrzFKala_S", caption: "بیشترین فروش کالا" , prog:  ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT},
-    { code: "TrzFKala_S", caption: "تراز فروش کالاها", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "TrzFKala_P", caption: "تراز خرید کالاها", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "FDocR_S", caption: "ریز گردش اسناد فروش", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "FDocR_P", caption: "ریز گردش اسناد خرید", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT },
-    { code: "Krdx", caption: "کاردکس کالا", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT },
-    { code: "IDocR", caption: "ریز گردش اسناد انبارداری", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT },
-    { code: "TrzIKala", caption: "موجودی کالا", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT },
-    { code: "TrzIKalaExf", caption: "موجودی کالا به تفکیک ویژگی", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT },
-    { code: "ErjDocK", caption: "فهرست پرونده ها", prog: prog_Erj, parent: access_RPRT },
-    { code: "ErjDocB_Last", caption: "لیست ارجاعات پرونده ها", prog: prog_Erj, parent: access_RPRT },
+    { code: access_DOC, caption: "ثبت اسناد", prog: loginData.progAccess, parent: "", progView: loginData.progAccess},
+    { code: access_ADOC, caption: "اسناد حسابداری", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: "", progView: prog_Fct },
+    { code: access_FSDOC, caption: "اسناد فروش", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: "", progView: prog_Fct},
+    { code: access_FPDOC, caption: "اسناد خرید", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: "", progView: prog_Fct},
+    { code: access_RPRT, caption: "گزارشات", prog: loginData.progAccess, parent: "", progView: loginData.progAccess},
+    { code: "TChk_Sum", caption: "چک‌ها پرداختنی به تفکیک بانک", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "TChk", caption: "صورت خلاصه چک ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "TrzAcc", caption: "تراز حساب", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "Dftr", caption: "دفتر حساب", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "ADocR", caption: "دفتر روزنامه", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "AGMkz", caption: "گردش مراکز هزینه", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "AGOpr", caption: "گردش پروژه ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "GrdZAcc", caption: "گردش زیر حساب ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "KhlAcc", caption: "صورت خلاصه حساب ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "KhlZAcc", caption: "صورت خلاصه زیر حساب ها", prog: ace == prog_Web1 ? prog_Afi : prog_Acc, parent: access_RPRT, progView: prog_Acc },
+    { code: "TarazFasli_Chart", caption: "نمودار فروش", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "TrzFKala_Chart", caption: "بیشترین فروش کالا", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "TrzFCust_S", caption: "تراز فروش به خریداران", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "TrzFCust_P", caption: "تراز خرید از فروشندگان", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    //{ code: "TrzFCust_S", caption: "مانده حساب خریداران", prog:  ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    // { code: "TrzFCust_P", caption: "مانده حساب فروشندگان", prog:  ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPR, progView: prog_FctT },
+    //{ code: "TrzFKala_S", caption: "بیشترین فروش کالا" , prog:  ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct},
+    { code: "TrzFKala_S", caption: "تراز فروش کالاها", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "TrzFKala_P", caption: "تراز خرید کالاها", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "FDocR_S", caption: "ریز گردش اسناد فروش", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "FDocR_P", caption: "ریز گردش اسناد خرید", prog: ace == prog_Web1 ? prog_Afi : prog_Fct, parent: access_RPRT, progView: prog_Fct },
+    { code: "Krdx", caption: "کاردکس کالا", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT, progView: prog_Inv},
+    { code: "IDocR", caption: "ریز گردش اسناد انبارداری", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT, progView: prog_Inv},
+    { code: "TrzIKala", caption: "موجودی کالا", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT, progView: prog_Inv},
+    { code: "TrzIKalaExf", caption: "موجودی کالا به تفکیک ویژگی", prog: ace == prog_Web1 ? prog_Afi : prog_Inv, parent: access_RPRT, progView: prog_Inv},
+    { code: "ErjDocK", caption: "فهرست پرونده ها", prog: prog_Erj, parent: access_RPRT, progView: prog_Erj },
+    { code: "ErjDocB_Last", caption: "لیست ارجاعات پرونده ها", prog: prog_Erj, parent: access_RPRT, progView: prog_Erj },
 ];
-loginData.progAccess
+
 
 if (hrefPage != urlPage_Login) {
 
@@ -1216,6 +1278,7 @@ if (lang == 'en') {
 else {
     $(".panel_CountRecord_Sanad").addClass("pull-left");
 }
+
 
 
 
@@ -5274,8 +5337,6 @@ function LowDay(days) {
 }
 
 
-
-$("#dateTimeHome").text("تاریخ سرور " + localStorage.getItem("DateNow"))
 
 
 function TestAccessRes(res) {

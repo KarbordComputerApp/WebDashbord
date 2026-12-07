@@ -82,7 +82,9 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
-                viewDataLowTemplate: [
+                viewDataLowTemplate: null,
+                headFieldLowTemplate: ['CustName', 'CustCode'],
+                /*viewDataLowTemplate: [
                     '<div class="card" style="margin: 5px 5px; background-color: rgb(255, 255, 255);background-color:white">' +
                     '    <div class="card-body">' +
                     '        <div class="card-title">' +
@@ -100,7 +102,7 @@
                     //'        <a class="btn btn-primary pull-left">نمایش</a>' +
                     '    </div>' +
                     '</div>'
-                ],
+                ],*/
 
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;
@@ -295,6 +297,13 @@
             o.objGrid.Table("option", "data", response);
             o.objGrid.Table("RefreshTable");
         });
+
+        uri = server + '/api/Web_Data/RjCount/' + o.baseValue.ace + '/' + o.baseValue.sal + '/' + o.baseValue.group;
+        ajaxFunction(uri, 'GET', null, true).done(function (response) {
+            var a = response;
+        });
+
+
     },
 
     _GetDataStatus: function (e) {

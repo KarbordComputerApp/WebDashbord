@@ -64,7 +64,7 @@
                 pageCount: 0,
                 pageSize: 10,
                 keyField: 'KalaCode',
-                isTableFix: true,
+                isTableFix: false,
                 keyRow: [],
                 radif: true,
                 sumFields: ['Amount1', 'Amount2', 'Amount3', 'Price', 'Discount', 'AddMinPrice1', 'AddMinPrice1', 'AddMinPrice2', 'AddMinPrice3', 'AddMinPrice4', 'AddMinPrice5', 'AddMinPrice6', 'AddMinPrice7', 'AddMinPrice8', 'AddMinPrice9', 'AddMinPrice10', 'OnlyDiscountPrice', 'FinalPrice'],
@@ -77,11 +77,13 @@
                 showInBoxControl: true,
                 viewData: o.viewData,
                 deghat: param.Deghat == "" ? 0 : parseInt(param.Deghat),
-                viewDataLowTemplate: [
+                viewDataLowTemplate: null,
+                headFieldLowTemplate: ['KalaName', 'KalaCode'],
+                /*viewDataLowTemplate: [
                     '<td style="width:0px"><h5 data-name="DocDate">{0}</h5></td>',
                     '<td style="padding: 10px;" ><h5 data-name="ModeName" style="word-break: break-word;white-space: normal;">{0}</h5></td>',
                     '<td style="width:0px"><h5 data-name="MTotalPrice" data-type="' + type_Currency + '" style="direction: ltr;text-align:end;">{0}</h5></td>',
-                ],
+                ],*/
                 ActionHeadClick: function (e, records) {
                     var name = records.actionName;
                     var items = records.data;

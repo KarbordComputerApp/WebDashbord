@@ -154,6 +154,7 @@ function LoginUser(userName, password) {
                             }
 
                             loginData.computerName = dataLoginTest.CompName;
+                            loginData.srvDate = dataLoginTest.SrvDate;
 
                             date1 = new Date(dataLoginTest.SrvDate).getTime()
                             date2 = new Date(loginData.expireDate).getTime()

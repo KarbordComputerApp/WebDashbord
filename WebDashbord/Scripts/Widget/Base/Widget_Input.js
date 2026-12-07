@@ -152,6 +152,7 @@
 $.widget("ui.ComboBox", {
     options: {
         caption: "",
+        name: "",
         items: null,
         value: null,
         sizeSelect: 8,
@@ -165,7 +166,7 @@ $.widget("ui.ComboBox", {
         var divObject = $('<div class="form-inline" style="margin-bottom:' + o.margin +';">');
         var span = $('<span class="col-md-' + (12 - o.sizeSelect) + '">' + o.caption + '</span>');
         var divSelect = $('<div class="form-group  col-md-' + o.sizeSelect + '">');
-        var _select = $('<select name="' + o.caption + '">');
+        var _select = $('<select name="' + (o.name == "" ? o.caption : o.name) + '">');
         for (var i = 0; i < o.items.length; i++) {
             _select.append(new Option(o.items[i].value, o.items[i].key));
         }

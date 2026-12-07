@@ -53,7 +53,7 @@ const length_Float = 19;
 const length_Date = 10;
 const length_Max = 250;
 
-var positionGrid_Defult = { x: 0, y: 0, w: 4, h: 5 };
+//var positionGrid_Defult = { x: 0, y: 0, w: 4, h: 5 };
 
 function PositionGrid_Defult_Fun() {
     this.x = positionGrid_Defult.x;
@@ -165,8 +165,47 @@ const caption_ShowControl_Hide = "مخفی";
 
 var dataSettingDefult = {
     all: [
-        { code: "GetAutoData", caption: caption_GetAutoData, mode: f_Select, defult: 0, value: 0, items: [{ key: 0, value: "دریافت همه" }, { key: 1, value: "دریافت دستی" }, { key: 2, value: "غیر فعال" }] },
+        {
+            code: "FontFamily", caption: "فونت", mode: f_Select, defult: "vazir", value: "vazir",
+            items: [
+                { key: "vazir", value: "vazir" },
+                { key: "vazirBold", value: "vazirBold" },
+                { key: "Iranian Sans", value: "Iranian Sans Bold" },
+                { key: "BKOODB", value: "BKOODB" },
+                { key: "BLOTUS", value: "BLOTUS" },
+                { key: "BArash", value: "BArash" },
+                { key: "BBADR", value: "BBADR" },
+                { key: "Arial", value: "Arial" },
+                { key: "Verdana", value: "Verdana" },
+                { key: "Impact", value: "Impact" },
+                { key: "Comic Sans MS", value: "Comic Sans MS" }
+            ]
+        },
+        {
+            code: "FontSize", caption: "سایز فونت", mode: f_Select, defult: 11, value: 11,
+            items: [
+                { key: 7, value: 7 },
+                { key: 8, value: 8 },
+                { key: 9, value: 9 },
+                { key: 10, value: 10 },
+                { key: 11, value: 11 },
+                { key: 12, value: 12 },
+                { key: 13, value: 13 },
+                { key: 14, value: 14 },
+                { key: 15, value: 15 },
+                { key: 16, value: 16 },
+                { key: 17, value: 17 },
+                { key: 18, value: 18 },
+                { key: 19, value: 19 },
+                { key: 20, value: 20 },
+
+            ]
+        },
+        //{ code: "GetAutoData", caption: caption_GetAutoData, mode: f_Select, defult: 0, value: 0, items: [{ key: 0, value: "دریافت همه" }, { key: 1, value: "دریافت دستی" }, { key: 2, value: "غیر فعال" }] },
+
+      /*  { code: "GetAutoData", caption: caption_GetAutoData, mode: f_Select, defult: 0, value: 0, items: [{ key: 0, value: "دریافت همه" }, { key: 1, value: "دریافت دستی" }, { key: 2, value: "غیر فعال" }] },
         { code: "ShowControl", caption: caption_ShowControl, mode: f_Select, defult: 1, value: 1, items: [{ key: 0, value: caption_ShowControl_Show }, { key: 1, value: caption_ShowControl_Hide }] },
+    */
     ],
     TChk: [
         { code: "GetAutoData", caption: caption_GetAutoData, mode: f_Select, defult: 0, value: 0, items: [{ key: 0, value: caption_GetAutoData_Auto }, { key: 1, value: caption_GetAutoData_Manual }] },
@@ -904,7 +943,7 @@ function BoxDashbord_Close(obj) {
     if (itemData != null) {
         Swal.fire({
             title: "تایید بستن",
-            text: translate("لیست " + o.caption + " بسته شود ؟"),
+            text: translate("پنجره " + o.caption + " بسته شود ؟"),
             type: 'info',
             showCancelButton: true,
             cancelButtonColor: '#3085d6',
