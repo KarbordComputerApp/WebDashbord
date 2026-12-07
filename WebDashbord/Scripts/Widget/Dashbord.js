@@ -73,6 +73,9 @@ grid = GridStack.init({
     handle: '.modal-header'
 });
 
+if (grid != null) {
+    grid.column(isMobile ? 1 : 12);
+}
 
 
 
